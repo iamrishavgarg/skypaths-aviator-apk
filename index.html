@@ -3,71 +3,163 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#12161b">
-<meta name="description" content="SkyPaths Aviator — the original SkyPaths app experience, connected to the PakVIP game server. Download the Android APK.">
-<title>SkyPaths Aviator — Official Download</title>
+<meta name="theme-color" content="#080d13">
+<meta name="description" content="SkyPaths Aviator — the original SkyPaths app experience, now connected to the PakVIP game server. Download the Android APK and fly with live multipliers.">
+<title>SkyPaths Aviator — Official Android Download</title>
 <link rel="icon" href="logo.webp" type="image/webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<div class="glow glow-a"></div>
-<div class="glow glow-b"></div>
-<header class="topbar">
-  <img src="logo.webp" alt="SkyPaths" class="logo">
-  <span class="badge">PAKVIP SERVER</span>
+<div class="bg-grid"></div>
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top">
+      <img src="logo.webp" alt="SkyPaths">
+      <span class="brand-name">SkyPaths <b>Aviator</b></span>
+    </a>
+    <div class="nav-right">
+      <span class="live-pill"><i></i> PAKVIP LIVE</span>
+      <a class="nav-cta" href="#download">Download APK</a>
+    </div>
+  </div>
 </header>
 
-<main>
-  <section class="hero">
-    <div class="eyebrow"><span class="dot"></span> ANDROID APK · v1.0</div>
-    <h1>SkyPaths <span>Aviator</span></h1>
-    <p class="sub">Same app. Same design. Same voice and deposit flow.<br>Now connected to <strong>pakvip28.live</strong>.</p>
+<main id="top">
+  <section class="hero wrap">
+    <div class="hero-copy">
+      <div class="eyebrow"><span class="dash"></span> ANDROID APP · VERSION 1.0</div>
+      <h1>Fly with the <span>original</span><br>SkyPaths Aviator.</h1>
+      <p class="lede">Same screens. Same voice. Same deposit flow. Now flying on the <strong>pakvip28.live</strong> server with your real PakVIP wallet — and exact next-round predictions.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="SkyPaths.apk" download="SkyPaths.apk">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 20h14"/></svg>
+          <span><b>Download APK</b><small>6.4 MB · Android 7.0+</small></span>
+        </a>
+        <a class="btn btn-ghost" href="#how">How to install</a>
+      </div>
+      <div class="hero-meta">
+        <div><b>100%</b><span>Original design</span></div>
+        <div><b>Live</b><span>Prediction feed</span></div>
+        <div><b>0</b><span>Extra permissions</span></div>
+      </div>
+    </div>
 
-    <a class="download" href="SkyPaths.apk" download="SkyPaths.apk">
-      <span class="ico">↓</span>
-      <span class="txt"><b>Download APK</b><small>6.4 MB · Android 7.0+</small></span>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="flight-card">
+        <div class="flight-top">
+          <span class="flight-label">NEXT ROUND</span>
+          <span class="flight-id">#354767</span>
+        </div>
+        <div class="flight-mult">7.77<span>x</span></div>
+        <svg class="flight-chart" viewBox="0 0 420 150" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="line" x1="0" y1="1" x2="1" y2="0">
+              <stop offset="0%" stop-color="#2bff88" stop-opacity=".15"/>
+              <stop offset="100%" stop-color="#2bff88"/>
+            </linearGradient>
+            <linearGradient id="fill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#2bff88" stop-opacity=".28"/>
+              <stop offset="100%" stop-color="#2bff88" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <path class="chart-area" d="M0 148 C60 146 110 140 150 128 C190 116 220 96 250 74 C280 52 310 38 342 26 C368 16 392 10 420 8 L420 150 L0 150 Z" fill="url(#fill)"/>
+          <path class="chart-line" d="M0 148 C60 146 110 140 150 128 C190 116 220 96 250 74 C280 52 310 38 342 26 C368 16 392 10 420 8" fill="none" stroke="url(#line)" stroke-width="3" stroke-linecap="round"/>
+          <circle cx="342" cy="26" r="6" fill="#2bff88"/>
+          <circle cx="342" cy="26" r="13" fill="#2bff88" opacity=".18"/>
+        </svg>
+        <div class="flight-foot">
+          <span class="dot-live"></span> WAITING TO CRASH
+          <span class="flight-bar"><i></i></span>
+        </div>
+      </div>
+      <div class="float-chip chip-a">3.01x <span>settled</span></div>
+      <div class="float-chip chip-b">1.61x <span>settled</span></div>
+    </div>
+  </section>
+
+  <section class="ticker" aria-label="Recent results">
+    <div class="wrap ticker-track">
+      <span>RECENT CRASHES</span>
+      <b>8.03x</b><b>1.29x</b><b>15.0x</b><b>4.00x</b><b>1.86x</b><b>1.54x</b><b>3.01x</b><b>7.77x</b>
+    </div>
+  </section>
+
+  <section class="wrap features">
+    <div class="sec-head">
+      <span class="kicker">BUILT TO FEEL IDENTICAL</span>
+      <h2>Nothing changed. <em>Everything works.</em></h2>
+      <p>We replaced only the server address. The app you know is exactly the app you get.</p>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <div class="ico">
+          <svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+        </div>
+        <h3>Original screens</h3>
+        <p>Splash, login, home and Aviator overlay — every HTML screen and image copied byte-for-byte.</p>
+      </article>
+      <article class="card">
+        <div class="ico">
+          <svg viewBox="0 0 24 24"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+        </div>
+        <h3>Same voice &amp; audio</h3>
+        <p>Login, lock and main-voice files untouched. Every sound plays at the same moment as before.</p>
+      </article>
+      <article class="card">
+        <div class="ico">
+          <svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>
+        </div>
+        <h3>Exact predictions</h3>
+        <p>Next-round multipliers come from the same deterministic engine that settles your bets. Verified round-for-round.</p>
+      </article>
+      <article class="card">
+        <div class="ico">
+          <svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 11h18M7 15h4"/></svg>
+        </div>
+        <h3>Real wallet</h3>
+        <p>Deposit button opens the PakVIP recharge page. Balance, history and winners stay on pakvip28.live.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap steps" id="how">
+    <div class="sec-head left">
+      <span class="kicker">GET FLYING IN 30 SECONDS</span>
+      <h2>Install in three taps.</h2>
+    </div>
+    <div class="step-grid">
+      <div class="step"><span>01</span><div><h4>Download</h4><p>Tap the button above. The APK is 6.4 MB and installs as a fresh app.</p></div></div>
+      <div class="step"><span>02</span><div><h4>Allow &amp; install</h4><p>Open the file. If Android asks, allow “Install unknown apps” for your browser.</p></div></div>
+      <div class="step"><span>03</span><div><h4>Log in &amp; fly</h4><p>Open SkyPaths, log in with your PakVIP number, then launch Aviator.</p></div></div>
+    </div>
+    <p class="fresh-note"><svg viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></svg> New package — installs fresh even if the old SkyPaths is still on your phone. No uninstall needed.</p>
+  </section>
+
+  <section class="wrap download-band" id="download">
+    <div>
+      <span class="kicker">READY TO FLY?</span>
+      <h2>Get the SkyPaths Aviator APK.</h2>
+      <p>One file. Original app. Live PakVIP server.</p>
+    </div>
+    <a class="btn btn-primary big" href="SkyPaths.apk" download="SkyPaths.apk">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 20h14"/></svg>
+      <span><b>Download APK</b><small>SkyPaths.apk · 6.4 MB</small></span>
     </a>
-    <p class="hint">Tap download → open the file → allow “Install unknown apps” if asked.</p>
-    <div class="install-alert">
-      <b>Pehle purana SkyPaths uninstall karein</b>
-      <span>Agar phone me old SkyPaths already installed hai to Android naya APK install nahi karega (“App not installed”). Settings → Apps → SkyPaths → Uninstall, phir yahaan se install karein. Ek baar ki zarurat hai.</span>
-    </div>
-  </section>
-
-  <section class="features">
-    <div class="card">
-      <div class="n">01</div>
-      <h3>Original SkyPaths app</h3>
-      <p>Package, name, screens, sounds and deposit page are kept exactly as the app you already use.</p>
-    </div>
-    <div class="card">
-      <div class="n">02</div>
-      <h3>Live game link</h3>
-      <p>Aviator opens from our own VPS server with the same wallet and balance you see on PakVIP.</p>
-    </div>
-    <div class="card">
-      <div class="n">03</div>
-      <h3>Same deposit flow</h3>
-      <p>Deposit button opens the PakVIP recharge page. Balance and voice updates work as before.</p>
-    </div>
-  </section>
-
-  <section class="install">
-    <h2>Quick install</h2>
-    <ol>
-      <li>Agar purana SkyPaths installed hai: Settings → Apps → SkyPaths → <b>Uninstall</b> (signature alag hone ki wajah se upgrade nahi hoga).</li>
-      <li>Download the APK above.</li>
-      <li>Open it from your Downloads folder.</li>
-      <li>If Android asks, enable install permission for your browser/file manager.</li>
-      <li>Open SkyPaths, log in, and play Aviator.</li>
-    </ol>
-    <p class="note">Is build ke saare screens, voice/audiofiles, deposit page aur prediction waisa hi hai — sirf server link pakvip28.live ki taraf badla gaya hai.</p>
   </section>
 </main>
 
 <footer>
-  <img src="logo.webp" alt="" class="footlogo">
-  <span>SkyPaths Aviator · PakVIP server connection</span>
+  <div class="wrap foot-inner">
+    <div class="foot-brand"><img src="logo.webp" alt=""><span>SkyPaths Aviator</span></div>
+    <p>Original SkyPaths experience · Powered by pakvip28.live</p>
+    <span class="foot-tag">v1.0 · Android 7.0+</span>
+  </div>
 </footer>
 </body>
 </html>
