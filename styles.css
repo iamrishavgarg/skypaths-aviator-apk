@@ -56,6 +56,12 @@ h1 span{color:var(--green);text-shadow:0 0 28px #2bff8866}
 .txt b{font-size:19px;letter-spacing:.01em}
 .txt small{font-size:12px;opacity:.72;font-weight:700}
 .hint{color:var(--muted);font-size:13px;margin-top:16px}
+.install-alert{
+  max-width:520px;margin:22px auto 0;text-align:left;background:#e5203f12;border:1px solid #e5203f55;
+  border-radius:14px;padding:14px 16px;display:grid;gap:6px;
+}
+.install-alert b{color:#ff6d82;font-size:14px}
+.install-alert span{color:#c7d3da;font-size:12.5px;line-height:1.6}
 .features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:18px 0 54px}
 .card{
   background:linear-gradient(180deg,#111923,#0c1015);border:1px solid var(--line);
