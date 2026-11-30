@@ -39,9 +39,11 @@ a{color:inherit;text-decoration:none}
 .nav{position:relative;z-index:10;border-bottom:1px solid #ffffff0d;background:#080d13aa;backdrop-filter:blur(14px)}
 .nav-inner{height:74px;display:flex;align-items:center;justify-content:space-between}
 .brand{display:flex;align-items:center;gap:12px}
-.brand img{width:38px;height:38px;object-fit:contain;border-radius:10px;box-shadow:0 0 20px #2bff8833}
+.brand img{width:42px;height:42px;object-fit:contain;border-radius:11px;box-shadow:0 0 22px #2bff8844}
 .brand-name{font-weight:600;font-size:16px;letter-spacing:-.02em}
 .brand-name b{color:var(--green);font-weight:800}
+.btn-logo{width:26px;height:26px;border-radius:7px;object-fit:contain;box-shadow:0 2px 8px #0006}
+.btn.big .btn-logo{width:32px;height:32px;border-radius:9px}
 .nav-right{display:flex;align-items:center;gap:18px}
 .live-pill{
   display:inline-flex;align-items:center;gap:8px;font-size:10px;font-weight:800;letter-spacing:.18em;
