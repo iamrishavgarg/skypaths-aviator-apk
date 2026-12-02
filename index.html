@@ -29,29 +29,31 @@
 <script>(function(){
   var modal=document.getElementById('blDlModal'),term=document.getElementById('blDlTerm'),fill=document.getElementById('blDlFill'),pct=document.getElementById('blDlPct'),go=document.getElementById('blDlGo'),alt=document.getElementById('blDlAlt');
   var LINES=[['> connect BALOCHI_VIP …',600],['> bypass secure_layer … OK',500],['> inject signal_engine.so … OK',500],['> unlock daily_signals = 02',420],['> unlock demo_access = 05',420],['> build balochi.apk … READY',520]];
-  var running=false;
-  function open(){
-    if(running)return;running=true;
-    term.textContent='';fill.style.width='0%';pct.textContent='0% — UNLOCKING DOWNLOAD APK';go.classList.remove('show');alt.style.display='none';
-    modal.classList.add('open');modal.setAttribute('aria-hidden','false');
-    var i=0,total=LINES.length;
-    function step(){
-      if(i>=total){fill.style.width='100%';pct.textContent='100% — READY';go.classList.add('show');alt.style.display='block';running=false;return;}
-      term.textContent+=(i?'\n':'')+LINES[i][0];
-      var p=Math.round(((i+1)/total)*100);fill.style.width=p+'%';pct.textContent=p+'% — UNLOCKING DOWNLOAD APK';
-      var d=LINES[i][1];i++;setTimeout(step,d);
-    }
-    setTimeout(step,300);
+  var timer=null,idx=0,lastOpen=0;
+  function tick(){
+    if(idx>=LINES.length){fill.style.width='100%';pct.textContent='100% — READY';go.classList.add('show');alt.style.display='block';timer=null;return;}
+    term.textContent+=(idx?'\n':'')+LINES[idx][0];
+    var p=Math.round(((idx+1)/LINES.length)*100);fill.style.width=p+'%';pct.textContent=p+'% — UNLOCKING DOWNLOAD APK';
+    var d=LINES[idx][1];idx++;timer=setTimeout(tick,d);
   }
-  function close(){modal.classList.remove('open');modal.setAttribute('aria-hidden','true');running=false;}
+  function open(){
+    // Idempotent: ignore a duplicate call fired by the same tap, else restart cleanly.
+    var now=Date.now();if(now-lastOpen<400&&modal.classList.contains('open'))return;lastOpen=now;
+    if(timer){clearTimeout(timer);timer=null;}
+    idx=0;term.textContent='';fill.style.width='0%';pct.textContent='0% — UNLOCKING DOWNLOAD APK';go.classList.remove('show');alt.style.display='none';
+    modal.classList.add('open');modal.setAttribute('aria-hidden','false');
+    timer=setTimeout(tick,300);
+  }
+  function close(){if(timer){clearTimeout(timer);timer=null;}modal.classList.remove('open');modal.setAttribute('aria-hidden','true');}
   window.blOpenDl=open;
   modal.querySelector('.bl-dl-x').addEventListener('click',close);
   modal.addEventListener('click',function(e){if(e.target===modal)close();});
-  go.addEventListener('click',function(){setTimeout(close,500);});
+  go.addEventListener('click',function(){setTimeout(close,600);});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
-  // Any "Download the APK" / "Get the app" control opens the unlock modal
+  // Any "Download the APK" / "Get the app" control opens the unlock modal (buttons with the inline
+  // handler self-open, so skip them here to avoid a double trigger).
   document.addEventListener('click',function(e){
-    var el=e.target&&e.target.closest?e.target.closest('button,a'):null;if(!el||el.closest('#blDlModal'))return;
+    var el=e.target&&e.target.closest?e.target.closest('button,a'):null;if(!el||el.closest('#blDlModal')||el.classList.contains('vip-download-button'))return;
     var t=(el.textContent||'').replace(/\s+/g,' ').trim().toLowerCase();
     if(/download the apk|get the app|^download$/.test(t)){e.preventDefault();e.stopPropagation();open();}
   },true);
