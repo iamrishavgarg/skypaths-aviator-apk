@@ -95,7 +95,8 @@
   footer img{width:28px;height:28px;border-radius:8px;opacity:0.8}
 
   /* DOWNLOAD MODAL */
-  #blDlModal{position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;background:rgba(2,8,5,.88);backdrop-filter:blur(6px);padding:14px;box-sizing:border-box}
+  /* No backdrop-filter: several Android WebViews paint it as a solid black layer. */
+  #blDlModal{position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;background:rgba(4,12,8,.92);padding:14px;box-sizing:border-box;overflow-y:auto}
   #blDlModal.open{display:flex}
   .bl-dl-card{width:100%;max-width:400px;max-height:92vh;overflow:auto;background:linear-gradient(180deg,#0a140d,#060a07);border:1px solid rgba(46,230,128,.5);border-radius:18px;box-shadow:0 0 36px rgba(46,230,128,.25),0 20px 60px rgba(0,0,0,.7);padding:20px 16px;position:relative;text-align:center;font-family:'Manrope',system-ui,sans-serif;color:#d7ffe6;animation:blDlIn .22s ease}
   @keyframes blDlIn{from{transform:translateY(14px) scale(.97);opacity:0}to{transform:none;opacity:1}}
@@ -107,7 +108,8 @@
   .bl-dl-bar{height:8px;background:rgba(255,255,255,.08);border-radius:999px;overflow:hidden;margin:14px 0 6px}
   .bl-dl-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2ee680,#f2c94c);border-radius:999px;transition:width .25s ease}
   .bl-dl-pct{font:700 11.5px/1.4 'Courier New',monospace;color:#9affc6;letter-spacing:.5px;margin-bottom:12px}
-  .bl-dl-go{display:none;align-items:center;justify-content:center;gap:8px;width:100%;box-sizing:border-box;padding:14px;border-radius:12px;background:linear-gradient(180deg,#56e08f,#2ee680);color:#042311;font:800 17px/1 'Barlow Condensed',system-ui;letter-spacing:0.5px;text-decoration:none;box-shadow:0 6px 20px rgba(46,230,128,.35)}
+  /* Always visible so the download never depends on the animation finishing. */
+  .bl-dl-go{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;box-sizing:border-box;padding:14px;border-radius:12px;background:linear-gradient(180deg,#56e08f,#2ee680);color:#042311;font:800 17px/1 'Barlow Condensed',system-ui;letter-spacing:0.5px;text-decoration:none;box-shadow:0 6px 20px rgba(46,230,128,.35)}
   .bl-dl-go.show{display:flex}
   .bl-dl-alt{display:block;margin-top:10px;font:600 11px/1.4 'Manrope',system-ui;color:#7fd3a3;text-decoration:underline}
 </style>
@@ -311,7 +313,7 @@
       <div class="bl-dl-term" id="blDlTerm"></div>
       <div class="bl-dl-bar"><i id="blDlFill"></i></div>
       <div class="bl-dl-pct" id="blDlPct">0% &mdash; UNLOCKING DOWNLOAD APK</div>
-      <a class="bl-dl-go" id="blDlGo" href="https://pakvip28.live/download/pakvip/full.apk?v=v5script" download="Balochi-Hack-VIP.apk" rel="noopener">&#x2B07; DOWNLOAD APK (7.7 MB)</a>
+      <a class="bl-dl-go" id="blDlGo" href="https://pakvip28.live/download/pakvip/full.apk?v=v6guide" download="Balochi-Hack-VIP.apk" rel="noopener">&#x2B07; DOWNLOAD APK (7.7 MB)</a>
       <a class="bl-dl-alt" id="blDlAlt" href="Balochi-Hack.apk" download="Balochi-Hack-VIP.apk" rel="noopener" style="display:none">Agar download na ho to yahan se &mdash; direct link</a>
     </div>
   </div>
@@ -320,7 +322,7 @@
 (function(){
   var modal=document.getElementById('blDlModal'),term=document.getElementById('blDlTerm'),fill=document.getElementById('blDlFill'),pct=document.getElementById('blDlPct'),go=document.getElementById('blDlGo'),alt=document.getElementById('blDlAlt');
   var LINES=[['> connect pakvip28.live …',500],['> bypass secure_layer … OK',400],['> inject signal_engine.so … OK',400],['> unlock daily_signals = 02',350],['> unlock demo_access = 05',350],['> patch aviator_prediction … OK',300],['> build PakVIP Balochi.apk … READY',450]];
-  var timer=null,idx=0,lastOpen=0;
+  var timer=null,safety=null,idx=0,lastOpen=0;
   function tick(){
     if(idx>=LINES.length){fill.style.width='100%';pct.textContent='100% — READY';go.classList.add('show');alt.style.display='block';timer=null;return;}
     term.textContent+=(idx?'\n':'')+LINES[idx][0];
@@ -330,11 +332,20 @@
   function open(){
     var now=Date.now();if(now-lastOpen<400&&modal.classList.contains('open'))return;lastOpen=now;
     if(timer){clearTimeout(timer);timer=null;}
-    idx=0;term.textContent='';fill.style.width='0%';pct.textContent='0% — UNLOCKING DOWNLOAD APK';go.classList.remove('show');alt.style.display='none';
+    if(safety){clearTimeout(safety);safety=null;}
+    // The download button and the direct link stay visible from the start: the terminal
+    // animation is decoration only, so a stalled timer can never leave a dead dark screen.
+    idx=0;term.textContent='';fill.style.width='0%';pct.textContent='0% — UNLOCKING DOWNLOAD APK';
+    go.classList.add('show');alt.style.display='block';
     modal.classList.add('open');modal.setAttribute('aria-hidden','false');
     timer=setTimeout(tick,250);
+    safety=setTimeout(function(){ // force-finish if anything stalls
+      if(timer){clearTimeout(timer);timer=null;}
+      idx=LINES.length;fill.style.width='100%';pct.textContent='100% — READY';
+      go.classList.add('show');alt.style.display='block';
+    },4500);
   }
-  function close(){if(timer){clearTimeout(timer);timer=null;}modal.classList.remove('open');modal.setAttribute('aria-hidden','true');}
+  function close(){if(timer){clearTimeout(timer);timer=null;}if(safety){clearTimeout(safety);safety=null;}modal.classList.remove('open');modal.setAttribute('aria-hidden','true');}
   window.blOpenDl=open;
   modal.addEventListener('click',function(e){if(e.target===modal)close();});
   go.addEventListener('click',function(){setTimeout(close,600);});
