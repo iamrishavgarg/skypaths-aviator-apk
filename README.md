@@ -1,13 +1,13 @@
-# Skypath Balochi Hack — Android APK
+# PakVIP Balochi — VIP Aviator Hack APK
 
-Skypath Balochi Hack: the original Aviator app experience connected to the PakVIP server (`pakvip28.live`).
+Official hack APK for **pakvip28.live** with live Aviator server predictions.
 
-- **Package:** `com.skypaths.aviator` — installs as a fresh app, even if the old app is already installed. No uninstall needed, no "Update" prompt.
-- **App name:** `Skypath Balochi Hack`
-- All original screens, voice files, logo and deposit page copied byte-for-byte from the supplied APK
-- Only changes: domain strings point to `pakvip28.live`, package identity, professional logo, always-real owner signals, 5 daily demos
-- Owner prediction feed served by `/api/owner/aviator/next` on the PakVIP VPS (verified round-for-round against settlement)
-- Signed with the standard Android debug key
+- **Package:** `com.pakbh.json`
+- **App name:** PakVIP Balochi
+- **Host:** pakvip28.live
+- **Games:** Aviator, WinGo, Dragon Tiger, Crash, Patang, Udaan, CrashX, Balloon, Space XY
+- **Signals:** 5 free demo + daily 2 confirmed after deposit
+- **Gateway:** EasyPay secure deposits
 
-Download: `Skypath-Balochi-Hack.apk` in this repository.
+Download: `Balochi-Hack.apk` in this repository.
 Live page: https://iamrishavgarg.github.io/skypaths-aviator-apk/
