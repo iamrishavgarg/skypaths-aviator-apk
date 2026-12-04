@@ -402,15 +402,32 @@
   }, true);
 })();</script>
 <script id="apk-cachebust">(function(){
-  // A fixed URL can hand out an old build from the CDN cache. Stamp each click
-  // so the freshest APK is always served, and keep the advertised size honest.
-  document.addEventListener('click', function (e) {
+  // Every download control goes straight to the APK file. The terminal "unlock"
+  // animation was decorative and made a plain download look like it had stalled.
+  var APK = 'https://pakvip28.live/download/pakvip/full.apk';
+  var LOCAL = 'Balochi-Hack.apk';
+
+  function go(url){
+    var a = document.createElement('a');
+    a.href = url.split('?')[0] + '?t=' + Date.now();   // never serve a cached build
+    a.download = 'Balochi-Hack-VIP.apk';
+    a.rel = 'noopener';
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+
+  // the hero/bottom buttons used to open the modal
+  window.blOpenDl = function(){ go(APK); };
+
+  // any <a> that points at an .apk gets stamped on the way out
+  document.addEventListener('click', function(e){
     var a = e.target && e.target.closest ? e.target.closest('a[href*=".apk"]') : null;
     if (!a) return;
-    a.href = a.href.split('?')[0] + '?t=' + Date.now();
+    a.href = a.getAttribute('href').split('?')[0] + '?t=' + Date.now();
   }, true);
+
+  // keep the advertised size honest without editing this page on every build
   try {
-    fetch('Balochi-Hack.apk?t=' + Date.now(), { method: 'HEAD', cache: 'no-store' }).then(function (r) {
+    fetch(LOCAL + '?t=' + Date.now(), { method: 'HEAD', cache: 'no-store' }).then(function(r){
       var n = Number(r.headers.get('content-length'));
       if (!n) return;
       var mb = (n / 1048576).toFixed(1) + ' MB';
@@ -418,7 +435,7 @@
       while ((node = w.nextNode())) {
         if (/\d+(\.\d+)?\s?MB/.test(node.nodeValue)) node.nodeValue = node.nodeValue.replace(/\d+(\.\d+)?\s?MB/, mb);
       }
-    }).catch(function () {});
+    }).catch(function(){});
   } catch (e) {}
 })();</script></body>
 </html>
