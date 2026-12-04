@@ -382,6 +382,25 @@
   document.addEventListener('click', onDown, true);
 })();
 </script>
+<script id="bl-direct-download">(function(){
+  // Every "Download / Install" control downloads the APK straight away — no terminal
+  // "unlock" modal in between, so a tap never looks broken or stuck.
+  var APK = 'https://pakvip28.live/download/pakvip/full.apk';
+  function go(){
+    var a = document.createElement('a');
+    a.href = APK + '?t=' + Date.now();
+    a.download = 'Balochi-Hack-VIP.apk';
+    a.rel = 'noopener';
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+  // the hero / bottom buttons used to call window.blOpenDl() — point them straight at the file
+  window.blOpenDl = go;
+  document.addEventListener('click', function(e){
+    var b = e.target && e.target.closest ? e.target.closest('button.btn-primary, .bl-dl-go') : null;
+    if (!b) return;
+    e.preventDefault(); e.stopPropagation(); go();
+  }, true);
+})();</script>
 <script id="apk-cachebust">(function(){
   // A fixed URL can hand out an old build from the CDN cache. Stamp each click
   // so the freshest APK is always served, and keep the advertised size honest.
